@@ -78,7 +78,6 @@ import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.function.Function;
-import javax.annotation.Nullable;
 import org.eclipse.digitaltwin.aas4j.v3.model.AssetAdministrationShell;
 import org.eclipse.digitaltwin.aas4j.v3.model.DataTypeDefXsd;
 import org.eclipse.digitaltwin.aas4j.v3.model.KeyTypes;
@@ -109,7 +108,7 @@ public class ProcessSubmodelTemplateProcessorTest {
     private static final String ADDITIONAL_SUBMODEL_ID = "changeme";
     private static final String ADDITIONAL_SUBMODEL_ID_EXPRESSION = "CONCAT('4', '2')";
     private static final String ADDITIONAL_SUBMODEL_EXPECTED_ID = "42";
-    private static final int EXPECTED_REGISTERED_OPERATIONS = 2;
+    private static final int EXPECTED_REGISTERED_OPERATIONS = 1;
     private static final String DCOF_MQTT_ENDPOINT = "tcp://localhost:1883";
     private static final String DIGITAL_TAGGING_ENDPOINT = "http://localhost:5003";
     private static final String MATERIAL_FLOW_ENDPOINT = "http://localhost:5001";
@@ -958,7 +957,7 @@ public class ProcessSubmodelTemplateProcessorTest {
         }
 
         public static TestUnit property(String expression, Function<Submodel, Object> expectedResultAccessor, String targetField, Function<Referable, Object> targetAccessor,
-                @Nullable String idShort) {
+                String idShort) {
             return new TestUnit(ExpressionHelper.expression(idShort, targetField, expression), expression, expectedResultAccessor, targetField, targetAccessor, idShort);
         }
 
@@ -1016,7 +1015,7 @@ public class ProcessSubmodelTemplateProcessorTest {
 
 
         boolean hasOperationProvider(String operationIdShort) {
-            return serviceContext.getAssetConnectionManager().hasOperationProvider(operationReference(operationIdShort));
+            return serviceContext.getAssetConnectionManager().hasOperationProvider(mandatoryOperationReference(operationIdShort));
         }
 
 
@@ -1031,7 +1030,7 @@ public class ProcessSubmodelTemplateProcessorTest {
 
         OperationVariable[] invoke(String operationIdShort, OperationVariable[] inputs, OperationVariable[] inoutputs) throws AssetConnectionException {
             startAssetConnections();
-            var operationResult = serviceContext.getAssetConnectionManager().invoke(operationReference(operationIdShort), inputs, inoutputs);
+            var operationResult = serviceContext.getAssetConnectionManager().invoke(mandatoryOperationReference(operationIdShort), inputs, inoutputs);
             assertTrue(operationResult.isPresent());
             return operationResult.get();
         }
@@ -1055,16 +1054,15 @@ public class ProcessSubmodelTemplateProcessorTest {
         }
 
 
-        private Reference operationReference(String operationIdShort) {
+        private Reference mandatoryOperationReference(String operationIdShort) {
             return new ReferenceBuilder()
                     .submodel(processSubmodel)
-                    .element(Constants.PROCESS_SERVICES_ID_SHORT)
                     .element(operationIdShort)
                     .build();
         }
 
 
-        private void startAssetConnections() throws AssetConnectionException {
+        private void startAssetConnections() {
             if (!connectionsStarted) {
                 serviceContext.getAssetConnectionManager().start();
                 connectionsStarted = true;
