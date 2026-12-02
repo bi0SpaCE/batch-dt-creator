@@ -33,9 +33,9 @@ import de.fraunhofer.iosb.ilt.faaast.service.model.serialization.DataFormat;
 import de.fraunhofer.iosb.ilt.faaast.service.util.EnvironmentHelper;
 import de.fraunhofer.iosb.ilt.faaast.service.util.ReferenceBuilder;
 import de.fraunhofer.iosb.ilt.faaast.service.util.ReferenceHelper;
+import eu.bi0space.batch.creator.config.ProcessTemplateProcessingConfig;
 import eu.bi0space.template.processing.AbstractTemplatingSubmodelTemplateProcessor;
 import eu.bi0space.template.processing.Constants;
-import eu.bi0space.template.processing.config.TemplateProcessingConfig;
 import eu.bi0space.template.processing.exception.MissingUserInputException;
 import eu.bi0space.template.processing.exception.TemplateException;
 import eu.bi0space.template.processing.model.AssetConnectionOperationInfo;
@@ -76,7 +76,7 @@ import org.slf4j.LoggerFactory;
 /**
  * ...
  */
-public class ProcessSubmodelTemplateProcessor extends AbstractTemplatingSubmodelTemplateProcessor<TemplateProcessingConfig> {
+public class ProcessSubmodelTemplateProcessor extends AbstractTemplatingSubmodelTemplateProcessor<ProcessTemplateProcessingConfig> {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ProcessSubmodelTemplateProcessor.class);
 

@@ -13,18 +13,25 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package eu.bi0space.template.processing.fixture.server.http.service;
+package eu.bi0space.batch.creator.config;
 
-import java.time.Instant;
-import java.time.format.DateTimeFormatter;
+public record MFTConfig(String endpoint) {
+    public static Builder builder() {
+        return new Builder();
+    }
 
+    public static final class Builder {
+        private String endpoint;
 
-/**
- * A single DCOF sensor measurement.
- */
-public record TimeSeriesElement(String time, Double value) {
+        private Builder() {}
 
-    public TimeSeriesElement(Instant time, Double value) {
-        this(DateTimeFormatter.ISO_INSTANT.format(time), value);
+        public Builder endpoint(String endpoint) {
+            this.endpoint = endpoint;
+            return this;
+        }
+
+        public MFTConfig build() {
+            return new MFTConfig(endpoint);
+        }
     }
 }
