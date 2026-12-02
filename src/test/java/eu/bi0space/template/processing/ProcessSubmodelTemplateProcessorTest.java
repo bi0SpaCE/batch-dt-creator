@@ -47,11 +47,11 @@ import de.fraunhofer.iosb.ilt.faaast.service.util.ReferenceBuilder;
 import de.fraunhofer.iosb.ilt.faaast.service.util.ReferenceHelper;
 import de.fraunhofer.iosb.ilt.faaast.service.util.StringHelper;
 import eu.bi0space.batch.creator.ProcessSubmodelTemplateProcessor;
+import eu.bi0space.batch.creator.config.ProcessTemplateProcessingConfig;
 import eu.bi0space.template.processing.config.DCOFConfig;
 import eu.bi0space.template.processing.config.DigitalTaggingConfig;
 import eu.bi0space.template.processing.config.MFTConfig;
 import eu.bi0space.template.processing.config.SCESConfig;
-import eu.bi0space.template.processing.config.TemplateProcessingConfig;
 import eu.bi0space.template.processing.exception.MissingUserInputException;
 import eu.bi0space.template.processing.exception.TemplateException;
 import eu.bi0space.template.processing.fixture.aas.AasFixture;
@@ -96,6 +96,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 
+/**
+ * Additional tests:
+ * - Material Flow Tracing "works" (once implemented)
+ * - SCES "works" (once implemented)
+ * - Tagging "works" (once implemented)
+ */
 public class ProcessSubmodelTemplateProcessorTest {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ProcessSubmodelTemplateProcessorTest.class);
@@ -703,13 +709,13 @@ public class ProcessSubmodelTemplateProcessorTest {
     }
 
 
-    private static TemplateProcessingConfig processorConfig(URI dcofEndpoint) {
+    private static ProcessTemplateProcessingConfig processorConfig(URI dcofEndpoint) {
         return processorConfig(dcofEndpoint, null);
     }
 
 
-    private static TemplateProcessingConfig processorConfig(URI dcofEndpoint, String preferredLanguage) {
-        return TemplateProcessingConfig.builder()
+    private static ProcessTemplateProcessingConfig processorConfig(URI dcofEndpoint, String preferredLanguage) {
+        return ProcessTemplateProcessingConfig.builder()
                 .dataCollectionConfig(DCOFConfig.builder()
                         .restEndpoint(dcofEndpoint.toString())
                         .mqttEndpoint(DCOF_MQTT_ENDPOINT)
@@ -937,14 +943,14 @@ public class ProcessSubmodelTemplateProcessorTest {
         }
 
         public static TestUnit submodelElementList(String expression, Function<Submodel, Object> expectedResultAccessor, String targetField,
-                Function<Referable, Object> targetAccessor,
-                String idShort) {
+                                                   Function<Referable, Object> targetAccessor,
+                                                   String idShort) {
             return new TestUnit(ExpressionHelper.expressionAsList(idShort, targetField, expression), expression, expectedResultAccessor, targetField, targetAccessor, idShort);
         }
 
         public static TestUnit submodelElementList(String expression, String expectedResult, String targetField,
-                Function<Referable, Object> targetAccessor,
-                String idShort) {
+                                                   Function<Referable, Object> targetAccessor,
+                                                   String idShort) {
             return new TestUnit(ExpressionHelper.expressionAsList(idShort, targetField, expression), expression, submodel -> expectedResult, targetField, targetAccessor, idShort);
         }
 
@@ -957,7 +963,7 @@ public class ProcessSubmodelTemplateProcessorTest {
         }
 
         public static TestUnit property(String expression, Function<Submodel, Object> expectedResultAccessor, String targetField, Function<Referable, Object> targetAccessor,
-                String idShort) {
+                                        String idShort) {
             return new TestUnit(ExpressionHelper.expression(idShort, targetField, expression), expression, expectedResultAccessor, targetField, targetAccessor, idShort);
         }
 
@@ -987,7 +993,7 @@ public class ProcessSubmodelTemplateProcessorTest {
         }
 
 
-        static ProcessingEnvironment start(byte[] batchTemplate, TemplateProcessingConfig config)
+        static ProcessingEnvironment start(byte[] batchTemplate, ProcessTemplateProcessingConfig config)
                 throws ConfigurationException, EndpointException {
             Submodel processSubmodel = ProcessDT.processDT(batchTemplate, new byte[0]);
             CollectingPersistenceListener persistence = new CollectingPersistenceListener(processSubmodel, BatchDT.holderFor(processSubmodel));
