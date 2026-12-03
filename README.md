@@ -26,6 +26,7 @@ The artifact and all its bi0SpaCE dependencies are published as public packages 
 
 ```xml
 <repositories>
+	...
 	<repository>
 		<id>github</id>
 		<url>https://maven.pkg.github.com/bi0space/*</url>
@@ -144,22 +145,4 @@ Start the FA³ST Service Starter with the config file and your model:
 
 ```sh
 java -jar starter-{version}.jar --config config.json --model model.aasx
-```
-
-## Build
-
-The build resolves `common-fa3st-template-processing` and its transitive dependencies (e.g. `dpp-templating-engine`) from GitHub Packages, which requires authentication (see above for how to create the token). This repository's `pom.xml` declares the registry with the id `bi0space-packages`, so you need a matching `<server>` entry in your `~/.m2/settings.xml`:
-
-```xml
-<servers>
-	<server>
-		<id>bi0space-packages</id>
-		<username>YOUR_GITHUB_USERNAME</username>
-		<password>YOUR_PERSONAL_ACCESS_TOKEN</password>
-	</server>
-</servers>
-```
-
-```bash
-mvn clean install
 ```
