@@ -23,5 +23,11 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+          server-id: github # must match the repository/distributionManagement id in pom.xml
+          server-username: GITHUB_ACTOR # name of the env variable with the username
+          server-password: GITHUB_TOKEN # name of the env variable with the token
       - name: Build
         run: mvn -B -ntp install
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
