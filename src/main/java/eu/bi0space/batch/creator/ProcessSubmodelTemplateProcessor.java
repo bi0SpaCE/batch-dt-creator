@@ -33,6 +33,7 @@ import de.fraunhofer.iosb.ilt.faaast.service.model.serialization.DataFormat;
 import de.fraunhofer.iosb.ilt.faaast.service.util.EnvironmentHelper;
 import de.fraunhofer.iosb.ilt.faaast.service.util.ReferenceBuilder;
 import de.fraunhofer.iosb.ilt.faaast.service.util.ReferenceHelper;
+import eu.bi0space.aas.templating.context.scope.TemplateContext;
 import eu.bi0space.batch.creator.config.ProcessTemplateProcessingConfig;
 import eu.bi0space.template.processing.AbstractTemplatingSubmodelTemplateProcessor;
 import eu.bi0space.template.processing.Constants;
@@ -309,7 +310,11 @@ public class ProcessSubmodelTemplateProcessor extends AbstractTemplatingSubmodel
         EnvironmentHelper.resolve(ReferenceBuilder.forSubmodel(batchSubmodel.getId(), Constants.BATCH_OUTPUT_UNIT_ID_SHORT), batchSubmodel, Property.class)
                 .setValue(outputUnit);
         // TODO batchSubmodel was null, is it allowed to just pass the batchSubmodel in this stage?
-        return instantiateTemplate(processSubmodel, batchSubmodel, template, start, end, userProvidedPropertyValues);
+        TemplateContext templateContext = TemplateContext.builder()
+                .process(processSubmodel)
+                .batch(batchSubmodel)
+                .build();
+        return instantiateTemplate(templateContext, template, start, end, userProvidedPropertyValues);
     }
 
 }
