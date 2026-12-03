@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>eu.bi0space</groupId>
     <artifactId>batch-dt-creator</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.5.0-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>Batch DT Creator</name>
     <description>Batch DT Creator component of bi0SpaCE</description>
@@ -20,8 +20,15 @@
             <organizationUrl>https://www.iosb.fraunhofer.de</organizationUrl>
         </developer>
     </developers>
+    <distributionManagement>
+        <repository>
+            <id>github</id>
+            <name>GitHub Packages</name>
+            <url>https://maven.pkg.github.com/bi0SpaCE/batch-dt-creator</url>
+        </repository>
+    </distributionManagement>
     <properties>
-        <bi0SpaCE.version>0.1.0-SNAPSHOT</bi0SpaCE.version>
+        <bi0SpaCE.version>0.5.0-SNAPSHOT</bi0SpaCE.version>
         <checkstyle.version>14.4.0</checkstyle.version>
         <commons.beanutils.version>1.9.4</commons.beanutils.version>
         <faaast-service.version>1.4.0-SNAPSHOT</faaast-service.version>
@@ -120,7 +127,7 @@
         <dependency>
             <groupId>eu.bi0space</groupId>
             <artifactId>common-fa3st-template-processing</artifactId>
-            <version>0.1.0-SNAPSHOT</version>
+            <version>0.5.0-SNAPSHOT</version>
             <type>test-jar</type>
             <scope>test</scope>
         </dependency>
@@ -172,6 +179,16 @@
             </snapshots>
             <id>central-snapshots</id>
             <url>https://central.sonatype.com/repository/maven-snapshots</url>
+        </repository>
+        <repository>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+            <id>github</id>
+            <url>https://maven.pkg.github.com/bi0space/dpp-templating-engine</url>
         </repository>
     </repositories>
     <build>
