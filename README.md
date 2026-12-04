@@ -1,7 +1,7 @@
-# batch-dt-creator
+# Batch Digital Twin Creator
 
-Library for the [FA³ST Service](https://github.com/FraunhoferIOSB/FAAAST-Service), part of [bi0SpaCE](https://bi0space.eu).
-It contains the `ProcessSubmodelTemplateProcessor` which handles bi0SpaCE *Process* Digital Twins and creates *Batch* Digital Twins from them.
+Library for the [Digital Twin (DT) repository](https://github.com/FraunhoferIOSB/FAAAST-Service), part of the [bi0SpaCE](https://bi0space.com) system.
+It contains the `ProcessSubmodelTemplateProcessor` which handles bi0SpaCE *Process* DTs and creates *Batch* DTs from them.
 
 Given a Process DT, the processor exposes its operations (e.g. `CreateBatchDT`, QR/tagging and tracing services) and, on `CreateBatchDT`,
 instantiates the batch template stored in the process submodel, fills in the batch metadata, links the new batch submodel to the AAS,
@@ -21,6 +21,14 @@ Batch DT  --->  endpoint of new batch submodel
 ```
 
 ## Usage
+
+> [!TIP]
+> It is recommended to use this library as part of the [DT repository](https://github.com/bi0spaCE/dt-repository). The following setup only mirrors a similar setup as in the DT repository.
+
+Requirements:
+- JDK 21 (tested with JDK 21.0.12)
+- Maven >= 3.9.9 (tested with maven 3.9.9)
+- A GitHub personal access token (PAT, explained below)
 
 The artifact and all its bi0SpaCE dependencies are published as public packages to [GitHub Packages](https://github.com/orgs/bi0SpaCE/packages), e.g. [common-fa3st-template-processing](https://github.com/bi0SpaCE/common-fa3st-template-processing) and the DPP/AAS templating engines. Because Maven ignores repositories declared in dependency POMs, add the bi0SpaCE registry to your `pom.xml` — the wildcard URL resolves all packages of the organization, including transitive ones:
 
