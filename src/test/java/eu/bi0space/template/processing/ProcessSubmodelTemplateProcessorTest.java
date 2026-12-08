@@ -92,6 +92,7 @@ import org.junit.Test;
 public class ProcessSubmodelTemplateProcessorTest {
 
     private static final String SENSOR_ID = UUID.randomUUID().toString();
+    private static final String PROPERTY_NAME = "my-test-property";
     private static final double SENSOR_MEASUREMENT = 42.0;
     private static final String DCOF_MQTT_ENDPOINT = "tcp://localhost:1883";
     private static final String DIGITAL_TAGGING_ENDPOINT = "http://localhost:5003";
@@ -127,7 +128,7 @@ public class ProcessSubmodelTemplateProcessorTest {
         Instant batchStart = Instant.now().minus(5, ChronoUnit.HOURS);
         Instant batchEnd = Instant.now().minus(1, ChronoUnit.HOURS);
         Submodel batchDT = AasTemplates.batchWith(batchStart, batchEnd, 42.0, "potatoes");
-        List<TestUnit> tests = TemplatingUnits.templatingTestCases(SENSOR_ID, SENSOR_MEASUREMENT, batchDT);
+        List<TestUnit> tests = TemplatingUnits.templatingTestCases(SENSOR_ID, PROPERTY_NAME, SENSOR_MEASUREMENT, batchDT);
         stubSensorData(batchStart, batchEnd);
 
         BatchTemplate batchTemplate = buildBatchTemplate(tests);
@@ -604,7 +605,7 @@ public class ProcessSubmodelTemplateProcessorTest {
         String start = AasTemplates.toIso(Instant.now().minus(4, ChronoUnit.HOURS));
         String end = AasTemplates.toIso(Instant.now().plus(4, ChronoUnit.HOURS));
         List<TimeSeriesElement> measurements = List.of(new TimeSeriesElement(Instant.now(), SENSOR_MEASUREMENT));
-        dcofHttp.doReturnSensorData(SENSOR_ID, start, end, measurements);
+        dcofHttp.doReturnSensorData(SENSOR_ID, PROPERTY_NAME, start, end, measurements);
 
         try (HttpClient client = HttpClient.newHttpClient()) {
             assertMeasurementsResponse(client, start, end, measurements);
@@ -615,7 +616,7 @@ public class ProcessSubmodelTemplateProcessorTest {
 
     private void stubSensorData(Instant start, Instant end) throws JsonProcessingException {
         List<TimeSeriesElement> measurements = List.of(new TimeSeriesElement(Instant.now(), SENSOR_MEASUREMENT));
-        dcofHttp.doReturnSensorData(SENSOR_ID, AasTemplates.toIso(start), AasTemplates.toIso(end), measurements);
+        dcofHttp.doReturnSensorData(SENSOR_ID, PROPERTY_NAME, AasTemplates.toIso(start), AasTemplates.toIso(end), measurements);
     }
 
 
@@ -817,8 +818,8 @@ public class ProcessSubmodelTemplateProcessorTest {
     private void assertMeasurementsResponse(HttpClient client, String start, String end, List<TimeSeriesElement> measurements)
             throws IOException, InterruptedException {
         HttpResponse<String> response = client.send(
-                HttpRequest.newBuilder(dcofHttp.uri(String.format("/measurements?sensor=%s&start=%s&end=%s",
-                        EncodingHelper.urlEncode(SENSOR_ID), start, end)))
+                HttpRequest.newBuilder(dcofHttp.uri(String.format("/%s/measurements?property=%s&start=%s&end=%s",
+                        EncodingHelper.urlEncode(SENSOR_ID), EncodingHelper.urlEncode(PROPERTY_NAME), start, end)))
                         .GET()
                         .build(),
                 HttpResponse.BodyHandlers.ofString());
